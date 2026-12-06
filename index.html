@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOVO BY HIRENDRAVAASAN C // QUANTUM OS & HOLEX</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js 3D WebGL Engine -->
+  <script src="https://cloudflare.com"></script>
+</head>
+<body>
+  <!-- Multi-Layer Futuristic Chromatic & 3D Graphics Background -->
+  <div class="chromatic-nebula"></div>
+  <div id="webgl-bg"></div>
+  <div class="cyber-scanlines"></div>
+  <div class="cyber-vignette"></div>
+
+  <!-- Top Telemetry Ticker -->
+  <div class="telemetry-bar">
+    <div class="telemetry-left">
+      <span class="live-dot"></span>
+      <span>SYSTEM: <strong>HOVO-OS V4.0</strong></span>
+      <span class="sep">|</span>
+      <span>ARCHITECT: <strong>HIRENDRAVAASAN C</strong></span>
+      <span class="sep">|</span>
+      <span id="clockDisplay">00:00:00</span>
+    </div>
+    <div class="telemetry-right">
+      <span id="storageTelemetry">STORAGE: 0.00 MB</span>
+      <button id="audioToggleBtn" class="mini-hud-btn" onclick="toggleAudio()">🔊 SFX: ON</button>
+    </div>
+  </div>
+
+  <div class="hud-container">
+    <!-- Main Futuristic Command Header -->
+    <header class="cyber-header">
+      <div class="spectrum-bar"></div>
+      <div class="corner-bracket tl"></div>
+      <div class="corner-bracket tr"></div>
+      <div class="corner-bracket bl"></div>
+      <div class="corner-bracket br"></div>
+
+      <div class="brand-cluster">
+        <div class="holo-orb">
+          <div class="orb-ring ring-1"></div>
+          <div class="orb-ring ring-2"></div>
+          <div class="orb-ring ring-3"></div>
+          <div class="orb-core"></div>
+        </div>
+        <div>
+          <h1 class="brand-title">HOVO <span class="gradient-text">BY HIRENDRAVAASAN C</span></h1>
+          <p class="brand-sub">QUANTUM NEURAL FILE VAULT & HOLEX EXCHANGE NETWORK</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch">
+        <button id="navVaultBtn" class="cyber-btn active" onclick="playFx('switch'); switchModule('vault')">
+          <span class="btn-tag">01</span> FILE VAULT
+        </button>
+        <button id="navHolexBtn" class="cyber-btn neon-magenta" onclick="playFx('switch'); switchModule('holex')">
+          <span class="btn-tag">02</span> HOLEX MARKET
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: HOVO QUANTUM FILE VAULT                         -->
+    <!-- ========================================================= -->
+    <main id="vaultModule" class="module-view active">
+      <!-- Quick Metrics Strip -->
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span class="stat-label">VAULT FILES</span>
+          <span id="statTotalFiles" class="stat-val cyan">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">HOLEX LISTINGS</span>
+          <span id="statTotalProducts" class="stat-val magenta">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ENCRYPTION</span>
+          <span class="stat-val emerald">INDEXED-DB AES</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">CORE STATUS</span>
+          <span class="stat-val gold">OPTIMAL</span>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- File Upload Terminal -->
+        <section class="glass-panel">
+          <div class="panel-header">
+            <h2>// DATA INGESTION TERMINAL</h2>
+            <span class="status-badge emerald">UPLINK READY</span>
+          </div>
+
+          <div id="dropZone" class="drop-zone">
+            <div class="scanner-beam"></div>
+            <div class="holo-emblem">⬡</div>
+            <p class="drop-title">DRAG & DROP FILES INTO HOVO VAULT</p>
+            <p class="drop-hint">Supports PDF, Images, Audio, Video, Code, ZIP & Office Documents</p>
+            <input type="file" id="fileInput" multiple hidden />
+            <button class="cyber-btn" onclick="playFx('click'); document.getElementById('fileInput').click()">
+              BROWSE & UPLOAD FILES
+            </button>
+          </div>
+
+          <!-- Upload Progress Bar -->
+          <div id="uploadProgressWrap" class="progress-wrap hidden">
+            <div class="progress-label">
+              <span>ENCRYPTING & WRITING TO VAULT...</span>
+              <span id="uploadPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="uploadProgressBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="uploadFeedback" class="feedback-msg"></div>
+        </section>
+
+        <!-- File Search & Neural Viewer -->
+        <section class="glass-panel">
+          <div class="panel-header">
+            <h2>// NEURAL ARCHIVE SEARCH & OPEN</h2>
+            <span id="fileCountBadge" class="status-badge cyan">0 FILES</span>
+          </div>
+
+          <div class="filter-controls">
+            <input
+              type="text"
+              id="fileSearchInput"
+              class="cyber-input"
+              placeholder="Search uploaded files by name..."
+              oninput="renderFiles()"
+            />
+            <select id="fileCategoryFilter" class="cyber-select" onchange="playFx('click'); renderFiles()">
+              <option value="all">ALL TYPES</option>
+              <option value="image">IMAGES</option>
+              <option value="pdf">PDF / DOCS</option>
+              <option value="media">AUDIO / VIDEO</option>
+              <option value="other">OTHER</option>
+            </select>
+          </div>
+
+          <div id="fileList" class="data-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: HOLEX MARKETPLACE (BUY / SELL)                  -->
+    <!-- ========================================================= -->
+    <main id="holexModule" class="module-view">
+      <!-- Two Primary Option Cards: BUY or SELL -->
+      <div class="holex-selector">
+        <button id="holexBuyTab" class="portal-card active" onclick="playFx('switch'); switchHolexMode('buy')">
+          <div class="portal-top">
+            <span class="portal-code">HOLEX OPTION // 01</span>
+            <span class="portal-arrow">↗</span>
+          </div>
+          <h3>BUY PRODUCTS</h3>
+          <p>View all products uploaded by sellers and inspect full specifications, price, year & contact</p>
+        </button>
+
+        <button id="holexSellTab" class="portal-card magenta" onclick="playFx('switch'); switchHolexMode('sell')">
+          <div class="portal-top">
+            <span class="portal-code">HOLEX OPTION // 02</span>
+            <span class="portal-arrow">＋</span>
+          </div>
+          <h3>SELL PRODUCT</h3>
+          <p>Upload product photo and enter product details, price, contact & year of purchase</p>
+        </button>
+      </div>
+
+      <!-- HOLEX: BUY VIEW -->
+      <section id="holexBuyView" class="glass-panel">
+        <div class="panel-header wrap-header">
+          <h2>// HOLEX MARKETPLACE LISTINGS</h2>
+          <div class="market-tools">
+            <input
+              type="text"
+              id="productSearchInput"
+              class="cyber-input compact"
+              placeholder="Search product name or specs..."
+              oninput="renderProducts()"
+            />
+            <select id="productSortSelect" class="cyber-select compact" onchange="playFx('click'); renderProducts()">
+              <option value="newest">NEWEST FIRST</option>
+              <option value="year_desc">YEAR: NEW → OLD</option>
+              <option value="year_asc">YEAR: OLD → NEW</option>
+            </select>
+          </div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <!-- HOLEX: SELL VIEW -->
+      <section id="holexSellView" class="glass-panel hidden">
+        <div class="panel-header">
+          <h2>// SELLER PRODUCT REGISTRATION</h2>
+          <span class="status-badge magenta">HOLEX UPLINK</span>
+        </div>
+
+        <form id="sellForm" class="cyber-form" onsubmit="handleProductSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>PRODUCT NAME / TITLE</label>
+              <input type="text" id="prodName" class="cyber-input" required placeholder="e.g. Gaming Laptop / Quantum Drone" />
+            </div>
+            <div class="form-group">
+              <label>PRODUCT PRICE (₹ / $)</label>
+              <input type="text" id="prodPrice" class="cyber-input" required placeholder="e.g. ₹48,500" />
+            </div>
+            <div class="form-group">
+              <label>YEAR OF PURCHASE</label>
+              <input type="number" id="prodYear" class="cyber-input" min="1980" max="2026" required placeholder="e.g. 2024" />
+            </div>
+            <div class="form-group">
+              <label>SELLER CONTACT (PHONE / EMAIL)</label>
+              <input type="text" id="prodContact" class="cyber-input" required placeholder="e.g. +91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>PRODUCT DETAILS & CONDITION</label>
+            <textarea id="prodDetails" class="cyber-input" rows="3" required placeholder="Enter full details about the product, condition, warranty, and included items..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>ADD PHOTO OF THE PRODUCT</label>
